@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nouvel encaissement</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0}
+a{color:#14614a}a:hover{color:#0a3d2e}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #f4f1e8; font-family: 'Manrope', system-ui, sans-serif; color: #17231e; font-variant-numeric: tabular-nums; display: flex; flex-direction: column; overflow: hidden">
+
+  <header style="position: relative; overflow: hidden; background: #0a3d2e; color: #ffffff; padding: 14px 16px 18px; border-bottom: 4px solid #c59b27; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
+    <svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.13"><defs><pattern id="starsMob" width="48" height="48" patternUnits="userSpaceOnUse"><g fill="none" stroke="#e9c766" stroke-width="1"><rect x="14" y="14" width="20" height="20"></rect><rect x="14" y="14" width="20" height="20" transform="rotate(45 24 24)"></rect><circle cx="24" cy="24" r="4"></circle></g></pattern></defs><rect width="100%" height="100%" fill="url(#starsMob)"></rect></svg>
+    <p lang="ar" dir="rtl" style="position: relative; margin: 0; text-align: center; font-family: 'Amiri', serif; font-size: 16px; color: #e9c766">بسم الله الرحمن الرحيم</p>
+    <div style="position: relative; display: flex; align-items: center; gap: 12px">
+      <button type="button" onClick="{{back}}" aria-label="Retour" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid rgba(197,155,39,0.5); background: rgba(255,255,255,0.08); color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg></button>
+      <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-family: 'Marcellus', serif; font-weight: 400; font-size: 22px">{{title}}</h1>
+        <span style="font-size: 12px; color: #bcd3c8">{{subtitle}}</span>
+      </div>
+      <span style="width: 46px; height: 46px; border-radius: 50%; overflow: hidden; flex-shrink: 0; background: #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.35); display: block"><img src="/_blob/89ca2e2ee95e5d68d8f1acdf72a653ab" alt="Logo du Dahira Fawaa Idou Darayni, Touba Angers" style="width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); display: block"></span>
+    </div>
+  </header>
+
+  <sc-if value="{{isForm}}" hint-placeholder-val="{{ true }}">
+    <form onSubmit="{{submit}}" style="flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 700; color: #5b6b63">Adhérent</span>
+        <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #ffffff; border: 1px solid #d8cfb4">
+          <div style="width: 38px; height: 38px; border-radius: 50%; background: #0a3d2e; color: #e9c766; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; border: 1.5px solid #c59b27">{{member.initials}}</div>
+          <div style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-size: 15px; font-weight: 700">{{member.name}}</span>
+            <span style="font-size: 12px; color: {{member.statusColor}}">{{member.mat}} · {{member.status}}</span>
+          </div>
+          <button type="button" onClick="{{openPicker}}" style="min-height: 44px; padding: 0 10px; border: none; background: transparent; color: #14614a; font: 800 13px 'Manrope', sans-serif; cursor: pointer">Changer</button>
+        </div>
+      </div>
+
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #5b6b63">Montant
+        <span style="display: flex; align-items: baseline; gap: 6px; padding: 10px 16px; border-radius: 12px; background: #ffffff; border: 2px solid #14614a">
+          <input type="text" inputmode="decimal" value="{{amount}}" onChange="{{onAmount}}" placeholder="0" style="width: 100%; border: none; outline: none; background: transparent; font: 800 34px 'Manrope', sans-serif; color: #0a3d2e; padding: 0">
+          <span style="font-size: 24px; font-weight: 800; color: #0a3d2e">€</span>
+        </span>
+      </label>
+      <div style="display: flex; gap: 8px; margin-top: -4px">
+        <sc-for list="{{quick}}" as="q" hint-placeholder-count="4">
+          <button type="button" onClick="{{q.pick}}" style="flex: 1 1 0; min-height: 42px; border-radius: 10px; font-family: 'Manrope', sans-serif; font-size: 14px; cursor: pointer; {{q.style}}">{{q.label}}</button>
+        </sc-for>
+      </div>
+
+      <fieldset style="border: none; margin: 0; padding: 0">
+        <legend style="font-size: 12px; font-weight: 700; color: #5b6b63; padding: 0; margin-bottom: 8px">Caisse</legend>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{funds}}" as="f" hint-placeholder-count="4">
+            <button type="button" onClick="{{f.pick}}" aria-pressed="{{f.pressed}}" style="min-height: 48px; border-radius: 12px; font-family: 'Manrope', sans-serif; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; {{f.style}}"><span style="width: 10px; height: 10px; border-radius: 50%; background: {{f.color}}"></span>{{f.label}}</button>
+          </sc-for>
+        </div>
+      </fieldset>
+
+      <fieldset style="border: none; margin: 0; padding: 0">
+        <legend style="font-size: 12px; font-weight: 700; color: #5b6b63; padding: 0; margin-bottom: 8px">Mode de paiement</legend>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{modes}}" as="m" hint-placeholder-count="5">
+            <button type="button" onClick="{{m.pick}}" aria-pressed="{{m.pressed}}" style="min-height: 44px; padding: 0 14px; border-radius: 999px; font-family: 'Manrope', sans-serif; font-size: 14px; cursor: pointer; {{m.style}}">{{m.label}}</button>
+          </sc-for>
+        </div>
+      </fieldset>
+
+      <label style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border-radius: 12px; background: #ffffff; border: 1px solid #e4dcc4; font-size: 14px; color: #5b6b63; font-weight: 600">Date
+        <input type="date" value="{{date}}" onChange="{{onDate}}" style="min-height: 36px; border: none; background: transparent; font: 700 14px 'Manrope', sans-serif; color: #17231e">
+      </label>
+
+      <sc-if value="{{hasError}}" hint-placeholder-val="{{ false }}">
+        <p role="alert" style="margin: 0; padding: 10px 12px; border-radius: 10px; background: #fdeaea; color: #8f2424; font-size: 13px; font-weight: 700">{{error}}</p>
+      </sc-if>
+
+      <button type="submit" style="margin-top: auto; min-height: 56px; border-radius: 16px; border: none; background: #c59b27; color: #0a3d2e; font: 800 16px 'Manrope', sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: 0 6px 16px rgba(197,155,39,0.35); cursor: pointer; flex-shrink: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg>{{submitLabel}}</button>
+    </form>
+  </sc-if>
+
+  <sc-if value="{{isPick}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1 1 auto; min-height: 0; padding: 16px; display: flex; flex-direction: column; gap: 12px">
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; font-weight: 700; color: #5b6b63">Rechercher
+        <input type="search" value="{{query}}" onChange="{{onQuery}}" placeholder="Nom, prénom ou matricule" style="min-height: 46px; padding: 0 14px; border-radius: 12px; border: 1px solid #d8cfb4; font: 500 15px 'Manrope', sans-serif; color: #17231e; background: #ffffff">
+      </label>
+      <div style="flex: 1 1 auto; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px">
+        <sc-for list="{{pickList}}" as="p" hint-placeholder-count="6">
+          <button type="button" onClick="{{p.pick}}" style="display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; text-align: left; cursor: pointer; font-family: 'Manrope', sans-serif; color: #17231e; {{p.style}}">
+            <span style="width: 38px; height: 38px; border-radius: 50%; background: #0a3d2e; color: #e9c766; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; flex-shrink: 0">{{p.initials}}</span>
+            <span style="flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 15px; font-weight: 700">{{p.name}}</span>
+              <span style="font-size: 12px; color: #5b6b63">{{p.mat}}</span>
+            </span>
+            <span style="font-size: 12px; font-weight: 800; color: {{p.statusColor}}">{{p.status}}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{noPick}}" hint-placeholder-val="{{ false }}">
+          <p style="margin: 0; padding: 20px; text-align: center; color: #5b6b63; font-size: 14px">Aucun adhérent trouvé.</p>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+    <div style="flex: 1 1 auto; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 8px">
+        <div style="width: 72px; height: 72px; border-radius: 50%; background: #0a3d2e; border: 3px solid #c59b27; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e9c766" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"></path></svg></div>
+        <span style="font-family: 'Marcellus', serif; font-size: 26px; color: #0a3d2e">Barakallahou fik</span>
+        <span style="font-size: 14px; color: #4a5a52">Le versement est enregistré.</span>
+      </div>
+      <div style="background: #ffffff; border: 1px solid #e4dcc4; border-top: 5px solid #c59b27; border-radius: 18px; padding: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+        <div style="display: flex; justify-content: space-between"><span style="color: #5b6b63">Reçu</span><strong style="color: #7a5c0f">{{receipt.ref}}</strong></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #efeadb"><span style="color: #5b6b63">Adhérent</span><strong>{{receipt.name}}</strong></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #efeadb"><span style="color: #5b6b63">Caisse</span><strong>{{receipt.fund}}</strong></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #efeadb"><span style="color: #5b6b63">Mode</span><strong>{{receipt.mode}}</strong></div>
+        <div style="display: flex; justify-content: space-between; padding-top: 10px; border-top: 1px solid #efeadb"><span style="color: #5b6b63">Date</span><strong>{{receipt.date}}</strong></div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; padding-top: 10px; border-top: 1px solid #efeadb"><span style="color: #5b6b63">Montant</span><strong style="font-family: 'Marcellus', serif; font-size: 26px; color: #0a3d2e">{{receipt.amount}}</strong></div>
+      </div>
+      <a href="{{receipt.wa}}" target="_blank" rel="noopener" style="min-height: 52px; border-radius: 14px; background: #0a3d2e; color: #ffffff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e9c766" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"></path></svg>Envoyer le reçu par WhatsApp</a>
+      <button type="button" onClick="{{restart}}" style="min-height: 52px; border-radius: 14px; border: none; background: #c59b27; color: #0a3d2e; font: 800 15px 'Manrope', sans-serif; cursor: pointer">Nouvel encaissement</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.today = new Date().toISOString().slice(0, 10);
+    this.members = [
+      [1, 'Serigne Mbacké', false], [2, 'Mame Diarra Bousso', false], [3, 'Cheikh Ibrahima', true],
+      [4, 'Amsatou Diallo', true], [5, 'Ousmane Sow', false], [6, 'Sokhna Lo', true],
+      [7, 'Modou Fall', false], [8, 'Fatou Ndiaye', false], [9, 'Ababacar Sadikh', false], [10, 'Aminata Cissé', true]
+    ];
+    const firsts = ['Abdou', 'Aliou', 'Assane', 'Babacar', 'Bineta', 'Coumba', 'Daouda', 'Fallou', 'Khady', 'Mor', 'Ndeye', 'Pape', 'Rokhaya', 'Saliou', 'Seynabou', 'Thierno', 'Yacine', 'Moustapha', 'Astou', 'Ibrahima', 'Mariama', 'Lamine'];
+    const lasts = ['Diop', 'Ndiaye', 'Sarr', 'Gueye', 'Faye', 'Mbaye', 'Seck', 'Thiam', 'Kane', 'Diouf', 'Ba', 'Niang', 'Sy', 'Wade', 'Dieng', 'Touré'];
+    for (let i = 11; i <= 37; i++) {
+      this.members.push([i, firsts[i % firsts.length] + ' ' + lasts[Math.floor(i / firsts.length) % lasts.length], i % 11 === 0]);
+    }
+    const REAL = ["Bamba NDIAYE", "Khadim DIOP", "Moustapha NIANG", "Mor Talla DIENG", "Mamadou DIALLO", "Sonhibou MBACKÉ", "Magaye NDIR", "Moustapha NDIR", "Alioune SENE", "Malick SECK", "Mame Mor MBAYE", "Assane NIANG", "Bilal FALL", "Oumar TALL", "Oumar KANE", "Ndiogou THIAM", "Madicke DIOUM", "Mame Mor FALL", "Momar LO", "Fadel DIOP", "Saliou THIAM", "Cheikh Awa FALL", "Sokhna Fatou COULIBALY", "Ibrahima SYLLA", "Ibrahima DIA", "Sokhna Adji Fatou MBAYE", "Mbaye Diodio MBAYE", "Modou DJIGUEUL", "Sokhna GUEYE", "Sokhna Mame Diarra NIANG", "Moussa NIANG", "Magatte DIOP", "Abdoulahat CISSÉ", "Sokhna Macoumba MBAYE", "Sokhna Diakhou THIAM", "Abdourahmane FALL", "El Hadji FALL"];
+    this.members = this.members.map(m => REAL[m[0] - 1] ? [m[0], REAL[m[0] - 1], m[2]] : m);
+    this.state = { step: 'form', memberId: 2, amount: '', fund: 'mens', mode: 'Wero', date: this.today, error: '', query: '', nextRec: 413, receipt: null, late: {} };
+  }
+
+  renderVals() {
+    const s = this.state;
+    const pad = (n, w) => String(n).padStart(w, '0');
+    const eur = n => Number(n).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';
+    const fdate = d => { try { return new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return d; } };
+    const chip = on => on
+      ? 'background: #0a3d2e; color: #ffffff; border: 1px solid #0a3d2e; font-weight: 800'
+      : 'background: #ffffff; color: #17231e; border: 1px solid #d8cfb4; font-weight: 600';
+    const F = {
+      mens: ['Mensualité', '#14614a', '#e3f0e8', '#0f4a38'],
+      magal: ['Grand Magal', '#a8811a', '#fbf3dc', '#5c450b'],
+      kst: ['Keur S. Touba', '#2f6f8f', '#e1edf3', '#1f4f66'],
+      jay: ['Jayanté', '#8a4f7d', '#f2e5ef', '#6b3a60']
+    };
+    const isLate = m => (s.late[m[0]] !== undefined ? s.late[m[0]] : m[2]);
+    const view = m => ({
+      id: m[0], name: m[1], initials: m[1].split(' ').map(w => w[0]).slice(0, 2).join(''),
+      mat: 'FID-2026-' + pad(m[0], 3),
+      status: isLate(m) ? 'en retard' : 'à jour',
+      statusColor: isLate(m) ? '#8f2424' : '#0f4a38'
+    });
+    const cur = this.members.find(m => m[0] === s.memberId) || this.members[0];
+    const member = view(cur);
+
+    const amt = parseFloat(String(s.amount).replace(',', '.'));
+    const submitLabel = amt > 0 ? 'Encaisser ' + eur(amt) + ' · ' + F[s.fund][0] : 'Encaisser';
+
+    const quick = [10, 20, 50, 100].map(v => ({ label: v + ' €', style: chip(String(s.amount) === String(v)), pick: () => this.setState({ amount: String(v), error: '' }) }));
+    const funds = Object.keys(F).map(k => ({
+      label: F[k][0], color: F[k][1], pressed: String(s.fund === k),
+      style: s.fund === k ? 'background: ' + F[k][2] + '; color: ' + F[k][3] + '; border: 2px solid ' + F[k][1] + '; font-weight: 800' : 'background: #ffffff; color: #17231e; border: 1px solid #d8cfb4; font-weight: 600',
+      pick: () => this.setState({ fund: k })
+    }));
+    const modes = ['Virement', 'Espèces', 'Wero', 'Orange Money', 'Chèque'].map(m => ({ label: m, pressed: String(s.mode === m), style: chip(s.mode === m), pick: () => this.setState({ mode: m }) }));
+
+    const q = s.query.trim().toLowerCase();
+    const pickList = this.members.filter(m => !q || (m[1] + ' FID-2026-' + pad(m[0], 3)).toLowerCase().includes(q)).map(m => Object.assign(view(m), {
+      style: m[0] === s.memberId ? 'background: #e3f0e8; border: 2px solid #14614a' : 'background: #ffffff; border: 1px solid #e4dcc4',
+      pick: () => this.setState({ memberId: m[0], step: 'form', query: '' })
+    }));
+
+    const submit = e => {
+      e.preventDefault();
+      const st = this.state;
+      const a = parseFloat(String(st.amount).replace(',', '.'));
+      if (!(a > 0)) { this.setState({ error: 'Indiquez un montant supérieur à 0 €.' }); return; }
+      const ref = 'REC-2026-' + pad(st.nextRec, 4);
+      const text = 'Assalamou alaykoum ' + cur[1] + '. Le Dahira Fawaa Idou Darayni - Touba Angers confirme la réception de ' + eur(a) + ' (' + F[st.fund][0] + ', ' + st.mode + ') le ' + fdate(st.date) + '. Reçu ' + ref + '. Jërëjëf !';
+      const late = Object.assign({}, st.late);
+      if (st.fund === 'mens') late[cur[0]] = false;
+      this.setState({
+        step: 'done', nextRec: st.nextRec + 1, late,
+        receipt: { ref, name: cur[1], fund: F[st.fund][0], mode: st.mode, date: fdate(st.date), amount: eur(a), wa: 'https://wa.me/?text=' + encodeURIComponent(text) }
+      });
+    };
+
+    const titles = { form: ['Nouvel encaissement', 'Le reçu est créé automatiquement'], pick: ['Choisir un adhérent', this.members.length + ' membres'], done: ['Reçu créé', 'Vous pouvez l’envoyer au membre'] };
+
+    return {
+      title: titles[s.step][0], subtitle: titles[s.step][1],
+      isForm: s.step === 'form', isPick: s.step === 'pick', isDone: s.step === 'done',
+      back: () => this.setState(s.step === 'form' ? { amount: '', error: '', fund: 'mens', mode: 'Wero', date: this.today } : { step: 'form', query: '' }),
+      member, openPicker: () => this.setState({ step: 'pick', query: '' }),
+      amount: s.amount, onAmount: e => this.setState({ amount: e.target.value, error: '' }),
+      quick, funds, modes,
+      date: s.date, onDate: e => this.setState({ date: e.target.value }),
+      hasError: !!s.error, error: s.error,
+      submitLabel, submit,
+      query: s.query, onQuery: e => this.setState({ query: e.target.value }), pickList, noPick: pickList.length === 0,
+      receipt: s.receipt || { ref: '', name: '', fund: '', mode: '', date: '', amount: '', wa: '#' },
+      restart: () => this.setState({ step: 'form', amount: '', error: '', fund: 'mens', mode: 'Wero', date: this.today })
+    };
+  }
+}
+</script>
+</body>
+</html>

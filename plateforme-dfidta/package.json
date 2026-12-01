@@ -1,0 +1,12 @@
+{
+  "name": "plateforme-dfidta",
+  "private": true,
+  "type": "module",
+  "description": "Plateforme Dfidta — Dahira Fawaa Idou Darayni, Touba Angers",
+  "scripts": {
+    "construire": "python3 outils/build.py source/Main.dc.html site vendor/vue.global.prod.js affiche/logo-dahira.jpg && rm -f site/netlify.toml site/package.json"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.9"
+  }
+}

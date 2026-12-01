@@ -1,0 +1,19 @@
+# Plateforme Dfidta — publication Netlify depuis GitHub.
+# Le site est déjà construit dans « site/ » : Netlify publie ce dossier tel quel.
+[build]
+  publish = "site"
+  command = ""
+  functions = "site/netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/app.js"
+  [headers.values]
+    Cache-Control = "no-cache"
